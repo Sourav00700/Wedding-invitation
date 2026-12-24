@@ -1,6 +1,6 @@
-# Wedding invitation website
+# Wedding invitation website 
 
-A mobile-first interactive invitation: opening wine-velvet book, first page, pull-to-reveal "Save the Date",
+A mobile-first interactive invitation: opening wine-velvet book, first page, pull-to-reveal "Save the Date"
 live countdown, swipeable function cards and photos, reception card, map, closing page. Plain HTML, CSS and
 JavaScript. There is nothing to install or build.
 
