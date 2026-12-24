@@ -4,7 +4,7 @@ var C=window.INVITE;
 var GROOM=C.groom,BRIDE=C.bride,GROOM_PARENTS=C.groomParents||'',BRIDE_PARENTS=C.brideParents||'',WEDDING=new Date(C.weddingStart);
 var FUNCTIONS=C.functions.map(function(f){return [f.name,f.day,f.time,f.place,f.dress,f.swatch,f.scene,f.icon]});
 var PHOTOS=C.photos.map(function(p){return [p.src,p.caption]});
-var A={hero:'assets/photos/hero.jpg',bouquet:'assets/art/bouquet.webp',hang:'assets/art/hang.webp',rose:'assets/art/rose.webp',jas:'assets/art/jas.webp',petal_pink:'assets/art/petal_pink.webp',petal_white:'assets/art/petal_white.webp',petal_red:'assets/art/petal_red.webp',lantern:'assets/art/lantern.webp',ganesh:'assets/art/ganesh.webp',medallion:'assets/art/medallion.webp',jaali:'assets/art/jaali.webp',bouquet_blur:'assets/art/bouquet_blur.webp',rose_blur:'assets/art/rose_blur.webp',pink_blur:'assets/art/pink_blur.webp'};
+var A={hero:'assets/photos/hero.jpg',bouquet:'assets/art/bouquet.webp',hang:'assets/art/hang.webp',rose:'assets/art/rose.webp',jas:'assets/art/jas.webp',petal_pink:'assets/art/petal_pink.webp',petal_white:'assets/art/petal_white.webp',petal_red:'assets/art/petal_red.webp',lantern:'assets/art/lantern.webp',ganesh:'assets/art/ganesh.webp',medallion:'assets/art/medallion.webp',velvet:'assets/art/velvet.jpg',marigold:'assets/art/marigold.webp',bouquet_blur:'assets/art/bouquet_blur.webp',rose_blur:'assets/art/rose_blur.webp',pink_blur:'assets/art/pink_blur.webp'};
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 document.documentElement.classList.add('lock');
 try{history.scrollRestoration='manual'}catch(e){}
@@ -29,7 +29,7 @@ $('#mapLink').setAttribute('aria-label','Open '+C.venue.name+' in Google Maps');
 /* function cards */
 var ICONS={
  bowl:'<path d="M3,17 Q16,36 29,17Z"/><ellipse cx="16" cy="17" rx="13" ry="3.4" fill="#f9b414"/><use class="t" href="#spark" x="11" y="3" width="10" height="10"/>',
- leaf:'<g class="a"><path d="M16,30 C2,22 5,7 17,2 C28,10 29,22 16,30Z"/><path d="M16,30 V8 M16,16 L10,11 M16,21 L23,14" stroke="#0b5d4b" stroke-width="1.6" fill="none"/></g>',
+ leaf:'<g class="a"><path d="M16,30 C2,22 5,7 17,2 C28,10 29,22 16,30Z"/><path d="M16,30 V8 M16,16 L10,11 M16,21 L23,14" stroke="#6e1230" stroke-width="1.6" fill="none"/></g>',
  note:'<g class="a"><path d="M11,6 L27,2 V22 a5,4 0 1 1 -3,-3.6 V9 L14,11.5 V26 a5,4 0 1 1 -3,-3.6Z"/></g>',
  fire:'<g class="f"><path d="M16,1 C20,9 27,12 26,20 C26,26 21,29 16,29 C10,29 6,25 7,19 C8,14 11,13 12,9 C15,12 15,14 15,16 C18,12 18,7 16,1Z"/></g><rect x="6" y="29" width="20" height="3" rx="1"/>',
  star:'<use class="t" href="#spark" x="4" y="4" width="24" height="24"/>'
@@ -92,9 +92,9 @@ carousel($('#fest'));carousel($('#story'));
   s+='<g fill="none" stroke="#fffaf0" stroke-width="17"><path d="M-5,158 C70,150 190,128 325,112"/><path d="M92,-5 C98,70 80,160 96,255"/></g>';
   s+='<g fill="none" stroke="#b8892f" stroke-width="1.2"><path d="M-5,149 C70,141 190,119 325,103 M-5,167 C70,159 190,137 325,121 M83,-5 C89,70 71,160 87,255 M101,-5 C107,70 89,160 105,255"/></g>';
   s+='<text font-family="LatoW,sans-serif" font-size="11" font-weight="700" fill="#7d5a14" transform="translate(118,163) rotate(-9)">'+C.venue.mapRoad+'</text>';
-  s+='<g transform="translate(246,185)"><circle r="31" fill="#fffaf0" stroke="#b8892f"/><path d="M0,-17 q3,2 3,8 l0,4 15,9 v4 l-15,-4 v9 l5,4 v3 l-8,-2 -8,2 v-3 l5,-4 v-9 l-15,4 v-4 l15,-9 v-4 q0,-6 3,-8Z" fill="#0b5d4b"/></g><text x="246" y="231" text-anchor="middle" font-family="LatoW,sans-serif" font-size="11" fill="#2c3a33">'+C.venue.mapLandmark+'</text>';
-  s+='<path class="route" pathLength="100" d="M28,154 C70,150 130,141 176,133 C196,129 200,118 200,104" fill="none" stroke="#0b5d4b" stroke-width="3.5" stroke-linecap="round"/><circle cx="28" cy="154" r="6" fill="#d8a7a0" stroke="#0b5d4b" stroke-width="2"/>';
-  s+='<g class="pin"><g transform="translate(200,64)"><path d="M0,-28 v7" stroke="#7d5a14" stroke-width="2"/><path d="M-13,-14 Q0,-28 13,-14Z" fill="url(#gg)"/><path d="M-13,-14 L-18,2 L-9,20 H9 L18,2 L13,-14Z" fill="#0b5d4b" stroke="#b8892f" stroke-width="2.5"/><path d="M-7,-8 L-10,3 L-4,13 H4 L10,3 L7,-8Z" fill="#ffdc8a"/><path d="M0,-8 V13 M-10,3 H10" stroke="#b8892f"/><path d="M-9,20 L0,40 L9,20Z" fill="url(#gg)"/></g><text x="228" y="58" font-family="Corm,serif" font-size="17" font-weight="600" fill="#0b5d4b">'+C.venue.line1+'</text><text x="228" y="75" font-family="Corm,serif" font-size="17" font-weight="600" fill="#0b5d4b">'+C.venue.line2+'</text></g>';
+  s+='<g transform="translate(246,185)"><circle r="31" fill="#fffaf0" stroke="#b8892f"/><path d="M0,-17 q3,2 3,8 l0,4 15,9 v4 l-15,-4 v9 l5,4 v3 l-8,-2 -8,2 v-3 l5,-4 v-9 l-15,4 v-4 l15,-9 v-4 q0,-6 3,-8Z" fill="#6e1230"/></g><text x="246" y="231" text-anchor="middle" font-family="LatoW,sans-serif" font-size="11" fill="#2c3a33">'+C.venue.mapLandmark+'</text>';
+  s+='<path class="route" pathLength="100" d="M28,154 C70,150 130,141 176,133 C196,129 200,118 200,104" fill="none" stroke="#6e1230" stroke-width="3.5" stroke-linecap="round"/><circle cx="28" cy="154" r="6" fill="#d8a7a0" stroke="#6e1230" stroke-width="2"/>';
+  s+='<g class="pin"><g transform="translate(200,64)"><path d="M0,-28 v7" stroke="#7d5a14" stroke-width="2"/><path d="M-13,-14 Q0,-28 13,-14Z" fill="url(#gg)"/><path d="M-13,-14 L-18,2 L-9,20 H9 L18,2 L13,-14Z" fill="#6e1230" stroke="#b8892f" stroke-width="2.5"/><path d="M-7,-8 L-10,3 L-4,13 H4 L10,3 L7,-8Z" fill="#ffdc8a"/><path d="M0,-8 V13 M-10,3 H10" stroke="#b8892f"/><path d="M-9,20 L0,40 L9,20Z" fill="url(#gg)"/></g><text x="228" y="58" font-family="Corm,serif" font-size="17" font-weight="600" fill="#6e1230">'+C.venue.line1+'</text><text x="228" y="75" font-family="Corm,serif" font-size="17" font-weight="600" fill="#6e1230">'+C.venue.line2+'</text></g>';
   s+='<text x="312" y="244" text-anchor="end" font-family="LatoW,sans-serif" font-size="8" fill="#7d5a14">Not to scale · tap for Google Maps</text>';
   $('#mapart').innerHTML=s;
 })();
@@ -231,3 +231,4 @@ window.addEventListener('scroll',function(){
   if(!swinging){swinging=true;requestAnimationFrame(swing)}
 },{passive:true});
 })();
+// GIT TEST FROM POWERSHELL
