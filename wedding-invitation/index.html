@@ -16,12 +16,11 @@
 </head>
 <body>
 
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="aclip" clipPathUnits="objectBoundingBox"><path d="M0,1 V.28 C0,.22 .03,.2 .07,.19 C.06,.13 .13,.11 .19,.12 C.2,.07 .28,.055 .34,.07 C.39,.045 .46,.035 .5,0 C.54,.035 .61,.045 .66,.07 C.72,.055 .8,.07 .81,.12 C.87,.11 .94,.13 .93,.19 C.97,.2 1,.22 1,.28 V1Z"/></clipPath>
 <clipPath id="hclip" clipPathUnits="objectBoundingBox"><path d="M0,1 V.17 C0,.135 .03,.122 .07,.116 C.06,.08 .13,.068 .19,.074 C.2,.043 .28,.034 .34,.043 C.39,.028 .46,.022 .5,0 C.54,.022 .61,.028 .66,.043 C.72,.034 .8,.043 .81,.074 C.87,.068 .94,.08 .93,.116 C.97,.122 1,.135 1,.17 V1Z"/></clipPath>
-<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a611a"/><stop offset=".3" stop-color="#e9cb85"/><stop offset=".6" stop-color="#a97b27"/><stop offset="1" stop-color="#c9a24c"/></linearGradient>
-<symbol id="orn" viewBox="0 0 150 18"><g fill="none" stroke="#b8892f" stroke-width="1.3"><path d="M64,9 C52,-1 42,14 50,13 C57,12 50,4 40,9 H4"/><path d="M86,9 C98,-1 108,14 100,13 C93,12 100,4 110,9 H146"/></g><path d="M75,1 L82,9 L75,17 L68,9Z" fill="#b8892f"/></symbol>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a611a"/><stop offset=".28" stop-color="#fff0c2"/><stop offset=".55" stop-color="#e9cb85"/><stop offset=".8" stop-color="#a97b27"/><stop offset="1" stop-color="#c9a24c"/></linearGradient>
+<symbol id="orn" viewBox="0 0 150 18"><g fill="none" stroke="#b8892f" stroke-width="1.3"><path d="M62,9 C50,-1 40,14 48,13 C55,12 48,4 38,9 H4"/><path d="M88,9 C100,-1 110,14 102,13 C95,12 102,4 112,9 H146"/><circle cx="58" cy="9" r="1.4" fill="#e9cb85" stroke="none"/><circle cx="92" cy="9" r="1.4" fill="#e9cb85" stroke="none"/></g><path d="M75,1 L82,9 L75,17 L68,9Z" fill="url(#gg)" stroke="#7d5a14" stroke-width=".6"/></symbol>
 <symbol id="spark" viewBox="0 0 20 20"><path d="M10,0 Q11.5,8.5 20,10 Q11.5,11.5 10,20 Q8.5,11.5 0,10 Q8.5,8.5 10,0Z"/></symbol>
 </defs></svg>
 
@@ -43,9 +42,9 @@
   <div id="flash"></div>
   <p id="tap">Tap the book to open</p>
   <button id="boxhit" type="button" aria-label="Open the invitation" disabled></button>
-  <div id="loader" role="status">
+  <div id="loader" role="status" aria-live="polite">
     <svg viewBox="0 0 100 100" aria-hidden="true"><path pathLength="100" d="M22,22H78V78H22Z"/><path pathLength="100" d="M50,10.4L89.6,50L50,89.6L10.4,50Z"/><circle pathLength="100" cx="50" cy="50" r="17"/></svg>
-    <p>Preparing your invitation</p>
+    <p>Preparing your royal invitation</p>
   </div>
 </div>
 
@@ -58,7 +57,7 @@
 <button id="music" type="button" aria-label="Pause music"></button>
 
 <main>
-<section id="hero">
+<section id="hero" aria-label="Wedding announcement">
   <div class="frame">
     <div class="photo"><img data-a="hero" alt=""></div>
     <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
@@ -73,15 +72,15 @@
     <h1 class="nm" id="n1" aria-label=""></h1>
     <p class="parent later" id="p1" hidden></p>
     <p class="amp later">&amp;</p>
-    <h1 class="nm" id="n2" aria-label=""></h1>
+    <p class="nm" id="n2" aria-label="" role="heading" aria-level="2"></p>
     <p class="parent later" id="p2" hidden></p>
     <p class="invite later" id="invite"></p>
   </div>
-  <a class="arrow later" href="#date" aria-label="Scroll down"><svg viewBox="0 0 32 44"><path d="M6,8 L16,18 L26,8 M6,22 L16,32 L26,22"/></svg></a>
+  <a class="arrow later" href="#date" aria-label="Scroll down to Save the Date"><svg viewBox="0 0 32 44"><path d="M6,8 L16,18 L26,8 M6,22 L16,32 L26,22"/></svg></a>
 </section>
 
-<section id="date">
-  <h2 class="rv" data-t="Save the Date">Save the Date</h2>
+<section id="date" aria-labelledby="date-heading">
+  <h2 class="rv" id="date-heading" data-t="Save the Date">Save the Date</h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <p class="hint" style="margin-top:10px">Pull the tassel</p>
   <div id="std">
@@ -104,30 +103,30 @@
     </div>
   </div>
   <div id="count" class="rv" aria-label="Time left until the wedding"></div>
-  <a class="btn rv" id="cal" target="_blank" rel="noopener">Add to calendar</a>
+  <a class="btn rv" id="cal" target="_blank" rel="noopener noreferrer">Add to calendar</a>
 </section>
 
-<section id="festivities">
-  <h2 class="rv" data-t="Wedding Festivities">Wedding Festivities</h2>
+<section id="festivities" aria-labelledby="fest-heading">
+  <h2 class="rv" id="fest-heading" data-t="Wedding Festivities">Wedding Festivities</h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <p class="sub rv">Swipe through the celebrations</p>
   <div class="car" id="fest" tabindex="0" role="region" aria-label="Wedding functions"><div class="track"></div></div>
   <div class="dots"></div>
 </section>
 
-<section id="our">
-  <h2 class="rv" data-t="Our Story">Our Story</h2>
+<section id="our" aria-labelledby="story-heading">
+  <h2 class="rv" id="story-heading" data-t="Our Story">Our Story</h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <p class="sub rv">Moments together</p>
   <div class="car" id="story" tabindex="0" role="region" aria-label="Photos"><div class="track"></div></div>
   <div class="dots"></div>
 </section>
 
-<section id="reception">
+<section id="reception" aria-labelledby="recep-heading">
   <div class="recep rv">
     <img class="wr w1" data-a="marigold" alt=""><img class="wr w2" data-a="marigold" alt="">
     <svg class="spk" style="left:18%;top:20%"><use href="#spark"/></svg><svg class="spk" style="right:16%;top:34%;animation-delay:-.7s"><use href="#spark"/></svg><svg class="spk" style="left:10%;top:55%;animation-delay:-1.3s"><use href="#spark"/></svg><svg class="spk" style="right:9%;bottom:30%;animation-delay:-.4s"><use href="#spark"/></svg><svg class="spk" style="left:48%;top:8%;animation-delay:-1.8s"><use href="#spark"/></svg><svg class="spk" style="right:26%;bottom:10%;animation-delay:-1s"><use href="#spark"/></svg>
-    <h2 class="rv" data-t="Grand Reception">Grand Reception</h2>
+    <h2 class="rv" id="recep-heading" data-t="Grand Reception">Grand Reception</h2>
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <p class="big" id="rDate"></p>
     <p class="big" style="margin-top:2px" id="rTime"></p>
@@ -136,27 +135,26 @@
   </div>
 </section>
 
-<section id="where">
-  <h2 class="rv" data-t="Location">Location</h2>
+<section id="where" aria-labelledby="where-heading">
+  <h2 class="rv" id="where-heading" data-t="Location">Location</h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-  <a class="map rv" id="mapLink" href="#" target="_blank" rel="noopener">
+  <a class="map rv" id="mapLink" href="#" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 320 250" id="mapart" aria-hidden="true"></svg>
   </a>
   <p class="addr rv" id="addr"></p>
-  <div class="row rv"><a class="btn" id="dirLink" href="#" target="_blank" rel="noopener">Get directions</a><button class="btn alt" type="button" id="copy">Copy address</button></div>
-  <p id="said" role="status"></p>
+  <div class="row rv"><a class="btn" id="dirLink" href="#" target="_blank" rel="noopener noreferrer">Get directions</a><button class="btn alt" type="button" id="copy">Copy address</button></div>
+  <p id="said" role="status" aria-live="polite"></p>
 </section>
 
-<section id="end">
+<section id="end" aria-labelledby="end-heading">
   <div class="glows"><div><img data-a="lantern" alt=""></div><div><img data-a="lantern" alt=""></div><div><img data-a="lantern" alt=""></div></div>
   <img class="g rv" data-a="ganesh" alt="Ganesh ji">
-  <h2 class="rv" data-t="We can't wait to celebrate with you">We can't wait to celebrate with you</h2>
+  <h2 class="rv" id="end-heading" data-t="We can't wait to celebrate with you">We can't wait to celebrate with you</h2>
   <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
   <p class="fam rv" id="fam"></p>
   <p class="mono rv" id="mono"></p>
 </section>
 </main>
-
 
 <audio id="bgm" src="assets/music.mp3" loop preload="auto" playsinline></audio>
 <script src="config.js"></script>
