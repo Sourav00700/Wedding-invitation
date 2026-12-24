@@ -1,4 +1,4 @@
-"""Prepare your own photos for the invitation.
+"""Prepar your own photos for the invitation.
 
 Usage (needs Python 3 and Pillow:  pip install pillow):
     python tools/prepare_photos.py photo1.jpg photo2.jpg photo3.jpg

@@ -1,7 +1,7 @@
 /* ==========================================================
-   EDIT THIS FILE to change names, dates, venue, photos.
+   EDIT THIS FILE to changea names, dates, venue, photos.
    Keep the quotes and commas exactly as they are.
-   ========================================================== */
+   ========================================================= */
 window.INVITE = {
   groom: 'Sourav Kanade',
   bride: 'Shreya More',
