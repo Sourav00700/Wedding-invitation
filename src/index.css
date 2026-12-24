@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg-primary: #fbf7f0;
+    --bg-secondary: #f3eadc;
+    --surface: #ffffff;
+    --ink: #231815;
+    --ink-soft: #5c4b43;
+    --gold: #b08446;
+    --gold-light: #d8be92;
+    --maroon: #6e2329;
+    --maroon-dark: #4c151a;
+    --border: rgba(176, 132, 70, 0.28);
+    --shadow: 0 18px 45px rgba(35, 24, 21, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+.cinzel {
+    font-family: 'Cinzel', serif;
+}
