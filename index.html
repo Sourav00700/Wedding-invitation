@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Invitation</title>
+<meta name="description" content="You are warmly invited to our wedding celebration.">
+<meta name="theme-color" content="#f9f6f0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wedding Invitation">
+<meta property="og:description" content="You are warmly invited to our wedding celebration. Tap to open.">
+<!-- After hosting, change this to the full address, e.g. https://your-site.vercel.app/assets/og.jpg -->
+<meta property="og:image" content="assets/og.jpg">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b5d4b'/%3E%3Cpath d='M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23e9cb85'/%3E%3C/svg%3E">
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="aclip" clipPathUnits="objectBoundingBox"><path d="M0,1 V.28 C0,.22 .03,.2 .07,.19 C.06,.13 .13,.11 .19,.12 C.2,.07 .28,.055 .34,.07 C.39,.045 .46,.035 .5,0 C.54,.035 .61,.045 .66,.07 C.72,.055 .8,.07 .81,.12 C.87,.11 .94,.13 .93,.19 C.97,.2 1,.22 1,.28 V1Z"/></clipPath>
+<clipPath id="hclip" clipPathUnits="objectBoundingBox"><path d="M0,1 V.17 C0,.135 .03,.122 .07,.116 C.06,.08 .13,.068 .19,.074 C.2,.043 .28,.034 .34,.043 C.39,.028 .46,.022 .5,0 C.54,.022 .61,.028 .66,.043 C.72,.034 .8,.043 .81,.074 C.87,.068 .94,.08 .93,.116 C.97,.122 1,.135 1,.17 V1Z"/></clipPath>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a611a"/><stop offset=".3" stop-color="#e9cb85"/><stop offset=".6" stop-color="#a97b27"/><stop offset="1" stop-color="#c9a24c"/></linearGradient>
+<symbol id="orn" viewBox="0 0 150 18"><g fill="none" stroke="#b8892f" stroke-width="1.3"><path d="M64,9 C52,-1 42,14 50,13 C57,12 50,4 40,9 H4"/><path d="M86,9 C98,-1 108,14 100,13 C93,12 100,4 110,9 H146"/></g><path d="M75,1 L82,9 L75,17 L68,9Z" fill="#b8892f"/></symbol>
+<symbol id="spark" viewBox="0 0 20 20"><path d="M10,0 Q11.5,8.5 20,10 Q11.5,11.5 10,20 Q8.5,11.5 0,10 Q8.5,8.5 10,0Z"/></symbol>
+</defs></svg>
+
+<div id="intro" class="">
+  <div id="rays"></div>
+  <div class="depth" data-z="-10" style="left:-14%;top:6%;width:58%"><img data-a="bouquet_blur" alt=""></div>
+  <div class="depth" data-z="-7" style="right:-12%;top:14%;width:40%"><img data-a="rose_blur" alt=""></div>
+  <div class="depth" data-z="-5" style="right:4%;bottom:22%;width:20%"><img data-a="pink_blur" alt=""></div>
+  <div id="stage">
+    <div id="boxbtn" aria-hidden="true">
+      <span class="shadow"></span><span class="floor"></span>
+      <span class="face bk"></span><span class="face lf"></span><span class="face rt"></span><span class="face fr"></span>
+      <span class="under"></span>
+      <span class="lid"><img data-a="jaali" alt=""></span>
+    </div>
+  </div>
+  <div class="depth" data-z="18" style="left:-22%;bottom:-8%;width:68%"><img data-a="bouquet_blur" alt=""></div>
+  <div class="depth" data-z="14" style="right:-18%;bottom:-5%;width:52%"><img data-a="rose_blur" alt=""></div>
+  <div class="depth" data-z="12" style="right:-9%;top:-3%;width:36%"><img data-a="pink_blur" alt=""></div>
+  <div id="flash"></div>
+  <p id="tap">Tap the box to open</p>
+  <button id="boxhit" type="button" aria-label="Open the invitation" disabled></button>
+  <div id="loader" role="status">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path pathLength="100" d="M22,22H78V78H22Z"/><path pathLength="100" d="M50,10.4L89.6,50L50,89.6L10.4,50Z"/><circle pathLength="100" cx="50" cy="50" r="17"/></svg>
+    <p>Preparing your invitation</p>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="deco d1" data-p="1"><div class="bl"><img data-a="bouquet" alt=""></div></div>
+<div class="deco d2" data-p="-1"><div class="bl"><div class="fl"><img data-a="bouquet" alt=""></div></div></div>
+<div class="deco d3" data-p=".6"><div class="bl"><img data-a="hang" alt=""></div></div>
+<div class="deco d4" data-p="-.6"><div class="bl"><div class="fl"><img data-a="hang" alt=""></div></div></div>
+<img class="lan" id="l1" data-a="lantern" alt=""><img class="lan" id="l2" data-a="lantern" alt="">
+<button id="music" type="button" aria-label="Pause music"></button>
+
+<main>
+<section id="hero">
+  <div class="frame">
+    <div class="photo"><img data-a="hero" alt=""></div>
+    <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+      <path vector-effect="non-scaling-stroke" stroke-width="2.5" d="M0,1 V.17 C0,.135 .03,.122 .07,.116 C.06,.08 .13,.068 .19,.074 C.2,.043 .28,.034 .34,.043 C.39,.028 .46,.022 .5,0 C.54,.022 .61,.028 .66,.043 C.72,.034 .8,.043 .81,.074 C.87,.068 .94,.08 .93,.116 C.97,.122 1,.135 1,.17 V1Z"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" transform="translate(.025 .014) scale(.95 .974)" d="M0,1 V.17 C0,.135 .03,.122 .07,.116 C.06,.08 .13,.068 .19,.074 C.2,.043 .28,.034 .34,.043 C.39,.028 .46,.022 .5,0 C.54,.022 .61,.028 .66,.043 C.72,.034 .8,.043 .81,.074 C.87,.068 .94,.08 .93,.116 C.97,.122 1,.135 1,.17 V1Z"/>
+    </svg>
+  </div>
+  <div class="names">
+    <img class="med later" data-a="medallion" alt="Ganesh ji">
+    <p class="shloka later" lang="sa">॥ श्री गणेशाय नमः ॥</p>
+    <p class="together later">Together with their families</p>
+    <h1 class="nm" id="n1" aria-label=""></h1>
+    <p class="parent later" id="p1" hidden></p>
+    <p class="amp later">&amp;</p>
+    <h1 class="nm" id="n2" aria-label=""></h1>
+    <p class="parent later" id="p2" hidden></p>
+    <p class="invite later" id="invite"></p>
+  </div>
+  <a class="arrow later" href="#date" aria-label="Scroll down"><svg viewBox="0 0 32 44"><path d="M6,8 L16,18 L26,8 M6,22 L16,32 L26,22"/></svg></a>
+</section>
+
+<section id="date">
+  <h2 class="rv" data-t="Save the Date">Save the Date</h2>
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <p class="hint" style="margin-top:10px">Pull the tassel</p>
+  <div id="std">
+    <div class="clip" id="clip"><div class="paper" id="paper">
+      <svg viewBox="0 0 276 384" preserveAspectRatio="none" aria-hidden="true" id="border"></svg>
+      <img class="jc" data-a="jas" alt="" style="left:11px;top:11px"><img class="jc" data-a="jas" alt="" style="right:11px;top:11px"><img class="jc" data-a="jas" alt="" style="left:11px;bottom:22px"><img class="jc" data-a="jas" alt="" style="right:11px;bottom:22px">
+      <img class="g" data-a="ganesh" alt="Ganesh ji">
+      <p class="t1" id="sT1"></p>
+      <p class="day" id="sDay"></p>
+      <p class="num" id="sNum"></p>
+      <p class="mo" id="sMo"></p>
+      <p class="at" id="sAt"></p>
+    </div></div>
+    <div class="rod"></div>
+    <div class="roll" id="roll">
+      <button id="tassel" type="button" aria-label="Pull to reveal the date">
+        <svg viewBox="0 0 84 98" aria-hidden="true"><path d="M42,0 V30" stroke="#b8892f" stroke-width="3" fill="none"/><circle cx="42" cy="36" r="10" fill="url(#gg)"/><path d="M34,44 H50 L62,92 Q52,86 47,95 Q42,88 37,95 Q32,86 22,92Z" fill="#0b5d4b"/><path d="M37,48 L30,86 M42,48 V89 M47,48 L54,86" stroke="#2f8a72" stroke-width="1.5" fill="none"/><rect x="32" y="43" width="20" height="7" rx="2" fill="url(#gg)"/></svg>
+      </button>
+      <svg id="finger" viewBox="0 0 44 56" aria-hidden="true"><path d="M13,26 V7 a5.5,5.5 0 0 1 11,0 V24 l3,.5 a4.5,4.5 0 0 1 8,2 a4.5,4.5 0 0 1 7,4 V41 q-1,13 -15,13 q-9,0 -14,-9 L5,33 q-1,-6 5,-5Z" fill="#fff4e2" stroke="#7d5a14" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div id="count" class="rv" aria-label="Time left until the wedding"></div>
+  <a class="btn rv" id="cal" target="_blank" rel="noopener">Add to calendar</a>
+</section>
+
+<section id="festivities">
+  <h2 class="rv" data-t="Wedding Festivities">Wedding Festivities</h2>
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <p class="sub rv">Swipe through the celebrations</p>
+  <div class="car" id="fest" tabindex="0" role="region" aria-label="Wedding functions"><div class="track"></div></div>
+  <div class="dots"></div>
+</section>
+
+<section id="our">
+  <h2 class="rv" data-t="Our Story">Our Story</h2>
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <p class="sub rv">Moments together</p>
+  <div class="car" id="story" tabindex="0" role="region" aria-label="Photos"><div class="track"></div></div>
+  <div class="dots"></div>
+</section>
+
+<section id="reception">
+  <div class="recep rv">
+    <img class="wr w1" data-a="rose" alt=""><img class="wr w2" data-a="rose" alt="">
+    <svg class="spk" style="left:18%;top:20%"><use href="#spark"/></svg><svg class="spk" style="right:16%;top:34%;animation-delay:-.7s"><use href="#spark"/></svg><svg class="spk" style="left:10%;top:55%;animation-delay:-1.3s"><use href="#spark"/></svg><svg class="spk" style="right:9%;bottom:30%;animation-delay:-.4s"><use href="#spark"/></svg><svg class="spk" style="left:48%;top:8%;animation-delay:-1.8s"><use href="#spark"/></svg><svg class="spk" style="right:26%;bottom:10%;animation-delay:-1s"><use href="#spark"/></svg>
+    <h2 class="rv" data-t="Grand Reception">Grand Reception</h2>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p class="big" id="rDate"></p>
+    <p class="big" style="margin-top:2px" id="rTime"></p>
+    <p id="rPlace"></p>
+    <p id="rDress"></p>
+  </div>
+</section>
+
+<section id="where">
+  <h2 class="rv" data-t="Location">Location</h2>
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <a class="map rv" id="mapLink" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 320 250" id="mapart" aria-hidden="true"></svg>
+  </a>
+  <p class="addr rv" id="addr"></p>
+  <div class="row rv"><a class="btn" id="dirLink" href="#" target="_blank" rel="noopener">Get directions</a><button class="btn alt" type="button" id="copy">Copy address</button></div>
+  <p id="said" role="status"></p>
+</section>
+
+<section id="end">
+  <div class="glows"><div><img data-a="lantern" alt=""></div><div><img data-a="lantern" alt=""></div><div><img data-a="lantern" alt=""></div></div>
+  <img class="g rv" data-a="ganesh" alt="Ganesh ji">
+  <h2 class="rv" data-t="We can't wait to celebrate with you">We can't wait to celebrate with you</h2>
+  <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+  <p class="fam rv" id="fam"></p>
+  <p class="mono rv" id="mono"></p>
+</section>
+</main>
+
+
+<audio id="bgm" src="assets/music.mp3" loop preload="auto" playsinline></audio>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
