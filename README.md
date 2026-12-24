@@ -1,57 +1,31 @@
-# Premium Wedding Invitation (React + Vite)
+# Wedding invitation website
 
-This is an editable recreation inspired by the public reference invitation. It is a fresh implementation, not the original website's private source code.
+A mobile-first interactive invitation: opening wine-velvet book, first page, pull-to-reveal "Save the Date",
+live countdown, swipeable function cards and photos, reception card, map, closing page. Plain HTML, CSS and
+JavaScript. There is nothing to install or build.
 
-## 1. Edit your details
+## 1. Change your details
+Open **config.js** and edit names, parents, dates, venue, functions, photos. Save.
 
-Open `src/data.js`. Change:
-- Bride and groom names
-- Parents' names
-- Wedding date, time and venue
-- Google Maps URL and full address
-- Wedding events
-- Story text
-- Photo filenames and music filename
+## 2. Change the photos
+* Put your photos in `assets/photos/`. Easiest way: `python tools/prepare_photos.py a.jpg b.jpg c.jpg`
+  (resizes them and makes the blurred first-page picture `hero.jpg`), then list `assets/photos/photo1.jpg` ... in `config.js`.
+* The five illustrated cards are in `assets/scenes/` (same file names, replace if you like).
+* Music: replace `assets/music.mp3` (keep it under about 3 MB so it loads fast on mobile data).
 
-The countdown uses the `date` value in ISO format, including the India timezone offset (`+05:30`).
+## 3. Put it online
+1. Push this folder to GitHub (the files must be at the top level of the repository, next to `index.html`).
+2. On vercel.com choose **Add New > Project**, pick the repository, leave every setting as it is
+   (Framework: Other, no build command, no output directory) and press **Deploy**.
+3. Every later push to GitHub updates the site automatically.
 
-## 2. Add your photos and music
-
-Place your photos here:
-- `public/photos/couple-1.jpg`
-- `public/photos/couple-2.jpg`
-- `public/photos/couple-3.jpg`
-
-Place your licensed MP3 here:
-- `public/music/wedding-song.mp3`
-
-If your files have different names, update the matching paths in `src/data.js`.
-The music starts only after a visitor taps the music button; browsers generally block autoplay with sound until a user gesture.
-
-## 3. Run locally
-
-Install Node.js (LTS), then in this folder run:
-
-```bash
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite.
-
-## 4. Deploy free on Vercel
-
-1. Create a GitHub repository and upload this project.
-2. Sign in to Vercel with GitHub.
-3. Choose **Add New → Project** and import the repository.
-4. Framework preset: Vite. Build command: `npm run build`. Output directory: `dist`.
-5. Click Deploy.
-
-Every time you push an edit to GitHub, Vercel will redeploy the site.
+## 4. WhatsApp link preview
+In `index.html`, change `og:image` to the full address of your picture, for example
+`https://your-site.vercel.app/assets/og.jpg`, and edit the title and description. Replace `assets/og.jpg`
+(1200 x 630) with your own picture.
 
 ## Notes
-
-- The visual design is a premium dark-brown, antique-gold and ivory theme with responsive layouts.
-- The opening cover, temple-bell reveal, countdown, calendar download, event cards, story, gallery lightbox, venue link and music toggle are included.
-- Replace the placeholder photos and wedding details before publishing.
-- Use music and photographs you have permission to publish.
+* Music starts when the guest taps the box (phones do not allow sound before a tap). The small round button
+  at the bottom right pauses it. It uses an MP3 file, which works on iPhone and Android.
+* To test on your computer, open a terminal in this folder and run `python3 -m http.server 8000`,
+  then open http://localhost:8000 (opening index.html by double-click also works).
